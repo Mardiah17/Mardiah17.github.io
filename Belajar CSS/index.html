@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- Cara memanggil external css -->
+    <link rel="stylesheet" href="style" />
+
+    <!-- internal css -->
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+        /* ini ada lebih dr satu karena menjadi alternatif font jika font ga tersedia */
+      }
+
+      .container {
+        width: 90dvw;
+        min-height: 30dvw;
+        border: 0.5px #4444 solid;
+        padding: 10px;
+        margin: 20px;
+        background-color: peachpuff;
+        color: #000000;
+      }
+
+      .sub-judul {
+        margin-top: 20px;
+        font-size: 1.3 rem;
+      }
+
+      .weight {
+        font-weight: 800;
+      }
+
+      .align {
+        text-align: center;
+      }
+
+      .card {
+        width: 30%;
+        margin: 20px 5px;
+        padding: 20px;
+        background-color: #e9f9f9;
+      }
+
+      .card:nth-child(odd) {
+        background-color: #c3e7f9;
+      }
+
+      .display-block {
+        display: block;
+        height: 50px;
+      }
+
+      .display-inline {
+        display: inline;
+        margin: 0 20px;
+      }
+
+      .display-inline-block
+      {
+        display: inline-block;
+        min-height: 30px;
+      }
+
+      .btn{
+        display: block;
+        background-color: blue;
+        padding: 10px;
+        margin-top:20px;
+        text-align: center;
+        border-radius: 8px;
+        transition: .7s;
+        color: white;
+      }
+
+      .btn:hover{
+        background: #0088ff
+      }
+
+      .position-relative{
+        position: relative;
+        animation: bounce 5s;
+      }
+
+      .badge-promo{
+        background: rgb(255, 94, 0);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 16px 0 0 16px;
+        position:absolute;
+        top:0;
+        right:0;
+
+      }
+
+      .btn-react{
+        border: grey 0.5px solid;
+        padding:30px;
+        position: fixed;
+        bottom:20px;
+        right: 20px;
+        border-radius: 100%;
+        
+      }
+
+      /* .position-sticky{ */
+        /* height: 100px; */
+        /* background-color: peachpuff; */
+        /* position:sticky; */
+        /* top: 0; */
+        /* z-index: 1; */
+      /* } */
+
+      .display-flex{
+        width: 100%; 
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        flex-grow: 1;
+        flex-shrink: 1;
+        flex-basis:300px;
+        border: blueviolet 0.5px solid;
+        gap: 10px;
+
+      }
+
+      .card-flex{
+        padding: 10px;
+        border: 1px purple solid;
+        margin: 20px 0;
+        /* basis 200px, shrink 1, grow 1 */
+        flex: 1 1 200px;
+      }
+
+      .display-grid{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      .card-grid{
+        background-color: aquamarine;
+        padding: 30px;
+        color:rgb(0, 0, 0);
+        animation: changeColor 2s infinite alternate;
+      }
+
+      @media screen and (max-width:768px){
+        .card-grid{
+            background-color: red;
+        }
+
+        .display-grid{
+            grid-template-columns: repeat(2, 1fr)
+        }
+      }
+
+      @keyframes bounce{
+        from{
+            transform: translateY(0);
+        }
+        to {
+            transform: translateY(100px);
+        }
+      }
+
+      @keyframes changeColor{
+        0%{
+            background-color: pink;
+        }
+        25%{
+            background-color: rgb(229, 112, 112);
+        }
+        50%{
+            background-color: antiquewhite;
+        }
+        100%{
+            background-color:azure
+        }
+
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>hai saya sedang belajar CSS kamu iri kan? hahaaaaaaaaaaaa</h1>
+      <p class="sub-judul weight align">Hari ini makan klepon unt snack sore</p>
+    </div>
+
+    <div class="container position-sticky">
+        <h1> 🌸 Position Sticky</h1>
+    </div>
+
+    <div class="container position-float"></div>
+
+    <!-- Flexbox -->
+
+    <h2>Display Block😒</h2>
+    <div class="container">
+      <div class="card">Card 1</div>
+      <div class="card">Card 2</div>
+      <!-- <span class = "card display-block"> ini card 3</span> -->
+      <span class="card display-block"> ini card 4 </span>
+      <!-- display block akan menguasai satu baris-->
+      <span class="card"> ini card 5 </span>
+      <!-- ga memenuhi margin 30% karena ga display block. hanya card-->
+      <span class="card"> ini card 6 </span>
+    </div>
+
+    <div class="container">
+    <h2>Display Inline 😊</h2>
+      <div class="" style = "padding: 30px 0;">
+        <div class="card display-inline">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Itaque quam impedit eveniet numquam debitis corrupti ipsum, fuga officia maiores veritatis, culpa optio dolore perspiciatis inventore, dolor at. Quas, laboriosam quibusdam hic, aut facere exercitationem fugiat, vel asperiores illum assumenda sapiente accusamus corporis ratione reiciendis commodi cum voluptatibus tempore numquam natus!</div>
+        <div class="card display-inline">Elemen 2</div>
+        <div class="card display-inline">Elemen 3</div>
+      </div>
+    </div>
+
+
+    <div class = "container">
+    <h2>Display Inline Block 😊</h2>
+    <div class=""></div>
+            <div class="card dislpay-inline-block"></div>   
+            <div class="card display-inline-block">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Dolorem facere, cupiditate eum non reiciendis ipsa maxime placeat aliquam vitae aut laudantium nam voluptatem delectus consectetur corrupti sint nesciunt asperiores molestiae.</div>
+            <div class="card display-inline-block">Lorem ipsum dolor sit amet consectetur adipisicing elit. Error quas iusto nam. Maxime molestiae deleniti nihil inventore rem ad eum, non illo explicabo rerum commodi porro unde sit placeat. Nisi eveniet, ducimus libero molestias dolorum provident earum dignissimos esse quae.</div>
+            <div class="card display-inline-block"> Elemen 3</div>
+        
+    </div>
+   
+    <div class="container">
+        <h2>😖 Diplay None</h2>
+        <div class="">
+            <div class="card" style= "display: none;">Card 1</div>
+            <div class="card">Card 2</div>
+            <div class="card">Card 3</div>
+        </div>
+
+        <h2>😖Visibility Hidden</h2>
+        <div class="">
+            <div class="card">Card 1</div>
+            <div class="card" style = "visibility: hidden">Card 2</div>
+            <div class="card">Card 3</div>
+        </div>
+
+
+    </div>
+
+
+    <div class="container">
+
+
+        <div class="card position-relative">
+            <h4>Produk</h4>
+            <p style="margin-top: 20px;">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab temporibus similique quos, ducimus quisquam eius explicabo nam aperiam voluptatum facere.</p>
+            <a href="" class="btn">beli</a>
+            <span class="badge-promo">Promo 😎</span>
+        </div>
+
+        <div class="card position-relative">
+            <h4>Produk</h4>
+            <p style="margin-top: 20px;">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ab temporibus similique quos, ducimus quisquam eius explicabo nam aperiam voluptatum facere.</p>
+            <a href="" class="btn">beli</a>
+            
+            <span class="badge-promo">Promo 😎</span>
+
+        </div>
+ 
+
+    </div>
+
+    <!-- fixed position -->
+    <a href = "" class = "btn-react">🌸</a> /*fix position bagusnya taro di body */
+
+    <div class="container">
+        <h1> 😎 Flexbox</h1>
+        <p>Layout modern dari CSS</p>
+
+        <div class ="display-flex" >
+            <div class="card-flex">card-flex 1</div>
+            <div class="card-flex">card-flex 2</div>
+            <div class="card-flex">card-flex 3</div>
+            <div class="card-flex">card-flex 4</div>    
+            <div class="card-flex">card-flex 5</div>    
+            <div class="card-flex">card-flex 6</div>            
+            <div class="card-flex">card-flex 1</div>
+            <div class="card-flex">card-flex 2</div>
+            <div class="card-flex">card-flex 3</div>
+            <div class="card-flex">card-flex 4</div>    
+            <div class="card-flex">card-flex 5</div>    
+            <div class="card-flex">card-flex 6</div>            
+            <div class="card-flex">card-flex 1</div>
+            <div class="card-flex">card-flex 2</div>
+            <div class="card-flex">card-flex 3</div>
+            <div class="card-flex">card-flex 4</div>    
+            <div class="card-flex">card-flex 5</div>    
+            <div class="card-flex">card-flex 6</div>           
+            <div class="card-flex">card-flex 2</div>
+            <div class="card-flex">card-flex 3</div>
+            <div class="card-flex">card-flex 4</div>    
+            <div class="card-flex">card-flex 5</div>    
+            <div class="card-flex">card-flex 6</div>            
+
+      
+
+        </div>
+
+    </div>
+
+    <div class="container">
+        <h2>🌸 grid layout</h2>
+        <div class="display-grid">
+            <div class="card-grid">card-grid 5</div>    
+            <div class="card-grid">card-grid 6</div>           
+            <div class="card-grid">card-grid 2</div>
+            <div class="card-grid">card-grid 3</div>
+            <div class="card-grid">card-grid 4</div>    
+            <div class="card-grid">card-grid 5</div>    
+            <div class="card-grid">card-grid 6</div>   
+
+        </div>
+    </div>
+
+  </body>
+</html>

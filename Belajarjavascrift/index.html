@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <!--contoh function-->
+    <button type = "button" onclick="klik()" >Klik disini</button>
+
+    
+    <script>
+        console.log("Haiii")
+        let nama = "Dhiyah"
+        console.log(nama)
+
+        const alamat= "Pangkalan jati"
+        console.log(alamat)
+        console.log(typeof alamat)
+
+        const umur = 32
+        console.log(umur)
+
+        const angka = 0.5
+        console.log(nama * angka)
+
+        let isMakan = true
+        console.log(typeof isMakan)
+
+        let buat;
+        console.log(typeof buat)
+
+        let kosong = null
+        console.log(typeof kosong)
+
+        let biodata ={
+            "Nama" : "Dhiyah",
+            "Alamat": "Pangkalan Jati",
+            "Makes": "Nasi Kecap",
+            "Mikes": "Kopi",
+            "Pendidikan" : {
+                "Jenjang": "sarjana",
+                "jurusan": "SI",
+                "TA": {
+                    "judul": "ngatur skyline",
+                    "yang_ngasuh": "Bu Annisa"
+                    }
+            }
+        }
+
+        console.log(biodata)
+
+        // let saya = `Halo nama saya ${biodata,Nama}' saya tinggal di ${biodata,Alamat}`
+        // console.log(biodata,Pendidikan)
+
+        let saya = "Hai" + biodata.Nama
+        console.log(saya)
+
+        let buah = ["Jeruk", "Nanas", "Alpukat", "Apel"]
+        console.log(buah[1])
+
+        //Operator Aritmatika
+        let angka1 = 12;
+        let angka2 = 3;
+
+        console.log(angka1 + angka2);
+        console.log(angka1 -  angka2);
+        console.log(angka1 * angka2);
+        console.log(angka1 / angka2);
+        console.log(angka1 % angka2);
+        console.log(angka1 ** angka2);
+
+
+        let awal = 15;
+        awal += 3;
+        console.log(awal)
+ 
+        awal -10 // awal -10 ga akan kebaca karena ga ditulis awal -= 10
+        awal -=10
+        console.log(awal)
+
+        // Operator Perbandingan
+        angka1 = 15
+        angka2 = 16
+        let angka3 = '17'
+        let angka4 = 17
+
+        console.log(angka2 > angka1)
+        // operator logika
+        let gajian = true
+        let libur = false
+        let hiling = false 
+        let nabung = false
+
+        console.log(gajian && libur)
+        console.log(gajian && !libur)
+        console.log(libur && hiling)
+
+        console.log(gajian || libur)
+        console.log(!gajian || libur)
+
+        console.log(gajian * angka2);
+
+    //let nilai = prompt("Masukkan Nilai");
+        /**
+        if(nilai>=60 && nilai <=70){
+            alert("Nilai Kamu C");
+        }
+        else if(nilai >70 && nilai <=85){
+            alert("Nilai kamu B");
+        }
+        else if (nilai > 85 && nili <=100){
+            alert("Nilai too much");
+        }
+        else if(nilai >=0 && nilai <60){
+            alert("Silahkan ke gunung Kawi")
+        }else{
+            alert("Nilai salah")
+        }
+            **/
+
+        let day = 'selasa';
+
+        switch (day) 
+        {
+            case "senin":
+                console.log("Hari baru uang baru")
+            break;
+            case "selasa":
+                console.log("Hari masih awal minggu wak")
+            break;
+            case "rabu":
+                console.log("Hari tengah minggu")
+            break; 
+            case "kamis":
+                console.log("Hari agak geser")
+            break;
+            case "jumat":
+                console.log("H-1 sebelum liburk")
+            break;           
+            case "sabtu","minggu":
+                console.log("Rebahan wak")
+            break;
+        
+            default:
+                console.log("Input tidak dikenal")
+                break;
+        }
+
+    // LOOPING ======================
+    for(let i = 0; i<=10; i++){
+        console.log("kakakkakkakaakaka \n")
+    }
+
+    for(let i=10; i>= 1; i--){
+        console.log("hitung mundur")
+    }
+
+    let kendaraan = ["bajaj", "sepeda", "beat karbu"]
+    kendaraan.push('buraq')
+    kendaraan.shift()
+    for (let i =0; i<kendaraan.length; i++){
+        console.log("say punya kendaraan" + kendaraan[i])
+    } 
+    
+    // let username
+    // while (username != "dhiyah"){
+    //     username = prompt('masukkan username')
+    // }
+    // console.log("Username udah sesuai");
+
+    //keisengan duniawi
+    // while(username <=10){
+    //     console.log('saya mengulang')
+    //        username++
+    // }
+
+    for(const bio in biodata){
+        console.log(`${bio} = ${biodata[bio]}`)
+    }
+
+    for(const k of kendaraan){
+        console.log(k)
+    }
+
+    // function ttanpa paraeter
+    function klik(){
+        alert('Tombol di klik')
+    }
+
+    // function dengan paraeter
+    function hi(waktu, nama){
+    console.log(`Selamat, ${waktu}, akang/teteh ${nama}`)
+    }
+    //memanggil function hi
+    hi('pagi','Echan')
+    // argumen = value of argumen
+
+    //function expresiion
+    let persegiPanjang = function(p,l){
+        return p * l
+    }
+
+    let luasPP = persegiPanjang(20,10)
+    console.log(`luas persegi panjang adalah: ${luasPP}`)
+
+    // Arrow Function 
+    let luasPersegi = (sisi) =>sisi * sisi
+    console.log(`luas persegi adalah `+ luasPersegi(20))
+
+    //tambah
+    // function expression
+    const penjumlahan = function(bil1, bil2){
+        return bil1 + bil2
+    }
+   
+    //kurang
+    // gunakan arrow function
+    const pengurangan = (bil1, bil2) => bil1 - bil2
+    {
+    //bagi
+    //function biasa aja
+    }
+
+    //kalee
+    function perkalian (bil1,bil2){
+        return bil1 * bil2
+    }
+
+    function matematika(){
+        let input1 = prompt("masukkan bilangan pertama")
+        let input2 = prompt("masukkan bilangan kedua")
+    }
+    let hasil;    
+   
+
+    // Javascrift DOM ------------------ Day 4
+
+    </script>
+</body>
+</html>
